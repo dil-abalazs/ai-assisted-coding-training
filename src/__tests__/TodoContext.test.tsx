@@ -1,7 +1,16 @@
+import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { TodoProvider } from '../contexts/TodoContext';
+import { ToastProvider } from '../components/Toast';
 import { useTodo } from '../hooks/useTodo';
+
+// Mock the sessionStorage utilities to prevent interference
+vi.mock('../utils/sessionStorage', () => ({
+  loadTodos: vi.fn(() => []),
+  saveTodos: vi.fn(() => true),
+  isValidTodos: vi.fn(() => true),
+}));
 // import { act } from 'react-dom/test-utils';
 
 const TestComponent = () => {
@@ -32,12 +41,18 @@ const TestComponent = () => {
   );
 };
 
+const TestWrapper = ({ children }: { children: React.ReactNode }) => (
+  <ToastProvider>
+    <TodoProvider>{children}</TodoProvider>
+  </ToastProvider>
+);
+
 describe('TodoContext', () => {
   it('provides empty todos array initially', () => {
     render(
-      <TodoProvider>
+      <TestWrapper>
         <TestComponent />
-      </TodoProvider>
+      </TestWrapper>
     );
 
     expect(screen.getByTestId('todo-count').textContent).toBe('0');
@@ -47,9 +62,9 @@ describe('TodoContext', () => {
     const user = userEvent.setup();
 
     render(
-      <TodoProvider>
+      <TestWrapper>
         <TestComponent />
-      </TodoProvider>
+      </TestWrapper>
     );
 
     await user.click(screen.getByTestId('add-todo'));
@@ -63,9 +78,9 @@ describe('TodoContext', () => {
     const user = userEvent.setup();
 
     render(
-      <TodoProvider>
+      <TestWrapper>
         <TestComponent />
-      </TodoProvider>
+      </TestWrapper>
     );
 
     await user.click(screen.getByTestId('add-todo'));
@@ -90,9 +105,9 @@ describe('TodoContext', () => {
     const user = userEvent.setup();
 
     render(
-      <TodoProvider>
+      <TestWrapper>
         <TestComponent />
-      </TodoProvider>
+      </TestWrapper>
     );
 
     await user.click(screen.getByTestId('add-todo'));

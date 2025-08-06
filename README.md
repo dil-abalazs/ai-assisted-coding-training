@@ -8,6 +8,7 @@ A React-based Todo application built with TypeScript, Material UI, and Atlas UI 
 
 - ✅ Create, read, update, and delete todo items
 - ✅ Mark todos as completed
+- ✅ Session persistence (todos survive page refresh)
 - ✅ Responsive design with Material UI
 - ✅ TypeScript for type safety
 - ✅ React Context for state management
@@ -55,8 +56,24 @@ src/
 ├── contexts/                    # React contexts
 ├── providers/                   # React providers
 ├── types/                       # TypeScript type definitions
+├── utils/                       # Utility functions
 └── ...
 ```
+
+## Session Persistence
+
+The app automatically saves your todos to the browser's session storage, ensuring they persist across page refreshes within the same browser session. Key features:
+
+- **Automatic saving**: All changes are saved immediately to `sessionStorage`
+- **Session scope**: Data persists only within the current browser session (closed when browser is closed)
+- **Error handling**: Gracefully handles corrupt data or storage quota issues
+- **User feedback**: Toast notifications inform you if storage issues occur
+
+**Limitations**:
+
+- Data is cleared when the browser is closed
+- Limited to approximately 5-10MB of storage depending on browser
+- Data is not shared between different browser tabs or devices
 
 ## AI Development Support
 
